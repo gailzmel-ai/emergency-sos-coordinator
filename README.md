@@ -4,27 +4,43 @@ A research prototype for a GIS-based barangay medical emergency coordination and
 
 ## Project goal
 
-MEDLINK explores how a physical SOS button, location information, and a shared dashboard could help residents communicate with nearby registered medical facilities. The research proposes evaluating location accuracy, facility matching, notification delivery, response time, reliability, and usability.
+MEDLINK explores how a physical SOS button, location information, and a shared dashboard could help residents communicate with nearby registered medical facilities. The capstone proposes evaluating location accuracy, facility matching, notification delivery, response time, reliability, and usability.
 
 ## Current prototype
 
-- A browser dashboard simulates an SOS from a selected test location.
-- A geographic distance calculation ranks fictional facilities by straight-line distance.
-- The dashboard displays simulated notification and acknowledgement events.
-- An Arduino sketch prints an SOS message when a physical button is pressed.
-- Research and evaluation notes are in [docs](docs/).
-
-The dashboard uses fictional data. GPS capture, device-to-web communication, real SMS delivery, facility registration, and clinical referral decisions remain planned work. This prototype has not been validated for emergency use.
+- Simulate SOS alerts from three fictional test locations.
+- Rank fictional facilities by straight-line geographic distance.
+- Acknowledge and close test alerts, with timestamps for each step.
+- Filter activity by status and view session summaries.
+- Export test records as CSV for evaluation.
+- Retain up to 200 simulated alerts in browser storage when available.
+- Run an Arduino sketch that prints an SOS message when a physical button is pressed.
 
 ## Run locally
 
-Open `index.html` in a browser. Choose a test location, select **Simulate SOS**, and acknowledge the alert to explore the workflow.
+Open `index.html` in a browser. Select a test location and **Simulate SOS**. Acknowledge the alert, then close the test. Use the status filter or export the session to CSV.
 
-To run the calculation tests, install Node.js and run:
+For a local web server, run `python3 -m http.server 8000` from this directory and open `http://localhost:8000`.
+
+## Tests
+
+With Node.js installed, run
 
 ```sh
 node tests/geo.test.js
+node tests/workflow.test.js
 ```
+
+The tests cover distance calculations, facility selection, alert transitions, timestamps, summaries, and CSV output.
+
+## Project structure
+
+- `index.html`, `styles.css`, `app.js` — dashboard interface and interactions
+- `geo.js` — geographic distance and nearest-facility calculations
+- `workflow.js` — fictional fixtures, alert lifecycle, summaries, and CSV generation
+- [Research plan](docs/research-plan.md) and [evaluation guide](docs/evaluation.md)
+- `arduino/sos_button/sos_button.ino` — physical button sketch
+- `tests/` — calculation and workflow tests
 
 ## Arduino prototype
 
@@ -38,6 +54,6 @@ Open `arduino/sos_button/sos_button.ino` in the Arduino IDE. Connect a push butt
 4. Evaluate SMS delivery and notification timing with consenting test recipients.
 5. Gather feedback from participating healthcare personnel.
 
-## Research status
+## Research status and limitations
 
-The research plan describes proposed methods. No measured improvement, clinical effectiveness, deployment, or partner participation is claimed here. Use official emergency channels in a real emergency.
+All dashboard locations, facilities, and SMS events are fictional. The prototype has no live GPS, SMS delivery, or device-to-web connection. Straight-line proximity does not establish facility availability, travel time, or medical suitability. No clinical effectiveness or deployment results are claimed. Use official emergency channels in a real emergency.
