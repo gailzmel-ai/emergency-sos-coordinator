@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergency SOS Coordinator</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; background: #f3f5f8; color: #182333; margin: 0; }
+    main { max-width: 46rem; margin: 3rem auto; padding: 1.5rem; background: white; border-radius: 1rem; }
+    button { font: inherit; background: #a51c30; color: white; border: 0; border-radius: .5rem; padding: .7rem 1rem; cursor: pointer; }
+    li { padding: .6rem 0; border-bottom: 1px solid #ddd; }
+    small { color: #475569; }
+  </style>
+</head>
+<body>
+  <main>
+    <small>Development prototype · Simulation only</small>
+    <h1>Emergency SOS Coordinator</h1>
+    <p>Explore how incoming SOS alerts might appear in a coordination dashboard.</p>
+    <button id="simulate" type="button">Simulate SOS</button>
+    <h2>Alert activity</h2>
+    <p id="empty">No simulated alerts yet.</p>
+    <ol id="alerts" aria-live="polite"></ol>
+    <p><small>This prototype does not contact emergency services.</small></p>
+  </main>
+  <script>
+    let count = 0;
+    document.getElementById('simulate').addEventListener('click', () => {
+      count += 1;
+      document.getElementById('empty').hidden = true;
+      const item = document.createElement('li');
+      item.textContent = 'Simulated SOS #' + count + ' · ' + new Date().toLocaleString();
+      document.getElementById('alerts').prepend(item);
+    });
+  </script>
+</body>
+</html>
