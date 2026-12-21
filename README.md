@@ -1,24 +1,43 @@
-# Emergency SOS Coordinator
+# MEDLINK
 
-A work-in-progress prototype exploring how a physical SOS button could support emergency coordination.
+A research prototype for a GIS-based barangay medical emergency coordination and referral system with SMS notification.
 
-## What's here
+## Project goal
 
-- A browser dashboard that displays simulated SOS alerts.
-- An Arduino sketch that prints an SOS message to the serial monitor when a button is pressed.
+MEDLINK explores how a physical SOS button, location information, and a shared dashboard could help residents communicate with nearby registered medical facilities. The research proposes evaluating location accuracy, facility matching, notification delivery, response time, reliability, and usability.
 
-The dashboard and Arduino sketch are currently separate. Connecting them is a planned next step. This prototype is not designed for real emergency use.
+## Current prototype
 
-## Try the dashboard
+- A browser dashboard simulates an SOS from a selected test location.
+- A geographic distance calculation ranks fictional facilities by straight-line distance.
+- The dashboard displays simulated notification and acknowledgement events.
+- An Arduino sketch prints an SOS message when a physical button is pressed.
+- Research and evaluation notes are in [docs](docs/).
 
-Open `index.html` in a browser and select **Simulate SOS**. Alerts appear in the on-page activity list and disappear when you refresh.
+The dashboard uses fictional data. GPS capture, device-to-web communication, real SMS delivery, facility registration, and clinical referral decisions remain planned work. This prototype has not been validated for emergency use.
 
-## Arduino sketch
+## Run locally
 
-Open `arduino/sos_button/sos_button.ino` in the Arduino IDE. The sketch uses a push button between digital pin 2 and GND with the internal pull-up resistor. Open the serial monitor at 9600 baud to see the message when the button is pressed.
+Open `index.html` in a browser. Choose a test location, select **Simulate SOS**, and acknowledge the alert to explore the workflow.
+
+To run the calculation tests, install Node.js and run:
+
+```sh
+node tests/geo.test.js
+```
+
+## Arduino prototype
+
+Open `arduino/sos_button/sos_button.ino` in the Arduino IDE. Connect a push button between digital pin 2 and GND. Open the serial monitor at 9600 baud to observe the SOS message. The sketch currently operates separately from the dashboard.
 
 ## Planned work
 
-- Connect the button's serial messages to the dashboard.
-- Explore how responders could acknowledge alerts.
-- Collect feedback on the dashboard's clarity and accessibility.
+1. Connect device events to the dashboard in a controlled test environment.
+2. Evaluate GPS readings against known reference locations.
+3. Verify facility matching using a reviewed facility directory.
+4. Evaluate SMS delivery and notification timing with consenting test recipients.
+5. Gather feedback from participating healthcare personnel.
+
+## Research status
+
+The research plan describes proposed methods. No measured improvement, clinical effectiveness, deployment, or partner participation is claimed here. Use official emergency channels in a real emergency.

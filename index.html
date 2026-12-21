@@ -3,33 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Emergency SOS Coordinator</title>
+  <title>MEDLINK | Research Dashboard</title>
   <style>
-    body { font: 1rem/1.5 system-ui, sans-serif; background: #f3f5f8; color: #182333; margin: 0; }
-    main { max-width: 46rem; margin: 3rem auto; padding: 1.5rem; background: white; border-radius: 1rem; }
-    button { font: inherit; background: #a51c30; color: white; border: 0; border-radius: .5rem; padding: .7rem 1rem; cursor: pointer; }
-    li { padding: .6rem 0; border-bottom: 1px solid #ddd; }
-    small { color: #475569; }
+    body { font: 1rem/1.5 system-ui, sans-serif; background: #eef3f6; color: #182b39; margin: 0; }
+    main { max-width: 54rem; margin: 2rem auto; padding: 1rem; }
+    section { background: white; padding: 1.4rem; margin: 1rem 0; border-radius: .8rem; }
+    h1, h2 { line-height: 1.2; }
+    button, select { font: inherit; padding: .65rem; border-radius: .45rem; }
+    button { background: #075b65; color: white; border: 0; cursor: pointer; }
+    small { color: #425968; }
+    li { margin: .7rem 0; }
+    .notice { border-left: .3rem solid #b56c00; padding-left: 1rem; }
   </style>
 </head>
 <body>
   <main>
-    <small>Development prototype · Simulation only</small>
-    <h1>Emergency SOS Coordinator</h1>
-    <p>Explore how incoming SOS alerts might appear in a coordination dashboard.</p>
-    <button id="simulate" type="button">Simulate SOS</button>
-    <h2>Alert activity</h2>
-    <p id="empty">No simulated alerts yet.</p>
-    <ol id="alerts" aria-live="polite"></ol>
-    <p><small>This prototype does not contact emergency services.</small></p>
+    <small>MEDLINK · Research prototype</small>
+    <h1>Medical Emergency Coordination</h1>
+    <p class="notice">Simulation only. This page cannot contact emergency services or send SMS.</p>
+    <section>
+      <h2>Test an SOS</h2>
+      <label for="location">Test location</label>
+      <select id="location"></select>
+      <button id="simulate" type="button">Simulate SOS</button>
+      <p id="match" aria-live="polite"></p>
+    </section>
+    <section>
+      <h2>Alert activity</h2>
+      <p id="empty">No simulated alerts yet.</p>
+      <ol id="alerts" aria-live="polite"></ol>
+    </section>
+    <section>
+      <h2>About the test data</h2>
+      <p>Locations and facilities are fictional examples. Matching uses straight-line distance and does not assess travel time, availability, or medical suitability.</p>
+    </section>
   </main>
+  <script src="geo.js"></script>
   <script>
+    const locations = [
+      { name: 'Test location A', lat: 14.660, lon: 120.950 },
+      { name: 'Test location B', lat: 14.670, lon: 120.960 }
+    ];
+    const facilities = [
+      { name: 'Fictional Clinic A', lat: 14.662, lon: 120.951 },
+      { name: 'Fictional Clinic B', lat: 14.672, lon: 120.963 }
+    ];
+    const select = document.getElementById('location');
+    locations.forEach((location, index) => {
+      const option = document.createElement('option');
+      option.value = index;
+      option.textContent = location.name;
+      select.append(option);
+    });
     let count = 0;
     document.getElementById('simulate').addEventListener('click', () => {
-      count += 1;
+      const location = locations[Number(select.value)];
+      const match = MedlinkGeo.nearestFacility(location, facilities);
       document.getElementById('empty').hidden = true;
+      if (!match) {
+        document.getElementById('match').textContent = 'No test facility available.';
+        return;
+      }
+      const summary = match.facility.name + ' · ' + match.distance.toFixed(2) + ' km';
+      document.getElementById('match').textContent = 'Nearest test facility: ' + summary;
       const item = document.createElement('li');
-      item.textContent = 'Simulated SOS #' + count + ' · ' + new Date().toLocaleString();
+      const description = document.createElement('p');
+      description.textContent = 'Simulated SOS #' + (++count) + ' · ' +
+        new Date().toLocaleString() + ' · ' + location.name + ' → ' + summary +
+        ' · SMS simulated';
+      const acknowledge = document.createElement('button');
+      acknowledge.type = 'button';
+      acknowledge.textContent = 'Acknowledge';
+      acknowledge.addEventListener('click', () => {
+        acknowledge.textContent = 'Acknowledged';
+        acknowledge.disabled = true;
+      });
+      item.append(description, acknowledge);
       document.getElementById('alerts').prepend(item);
     });
   </script>
