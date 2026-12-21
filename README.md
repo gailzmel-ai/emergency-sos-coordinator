@@ -1,10 +1,10 @@
 # MEDLINK
 
-A research prototype for a GIS-based barangay medical emergency coordination and referral system with SMS notification.
+Hello! This is a research prototype for a GIS-based barangay medical emergency coordination and referral system with SMS notification. It is currently ongoing, and the researchers will be developing MedLink further through sharing it with actual users and documenting real feedback and contributions overtime.
 
 ## Project goal
 
-MEDLINK explores how a physical SOS button, location information, and a shared dashboard could help residents communicate with nearby registered medical facilities. The capstone proposes evaluating location accuracy, facility matching, notification delivery, response time, reliability, and usability.
+This website explores how a physical SOS button, location information, and a shared dashboard could help residents communicate with nearby registered medical facilities. The capstone proposes evaluating location accuracy, facility matching, notification delivery, response time, reliability, and usability.
 
 ## Current prototype
 
