@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const { validPoint, distanceKm, nearestFacility } = require('../geo.js');
+const origin = { lat: 0, lon: 0 };
+assert.equal(distanceKm(origin, origin), 0);
+assert.ok(Math.abs(distanceKm(origin, { lat: 0, lon: 1 }) - 111.195) < 0.01);
+assert.equal(validPoint({ lat: 91, lon: 0 }), false);
+assert.throws(() => distanceKm(origin, { lat: NaN, lon: 0 }), RangeError);
+const close = { name: 'Near', lat: 0, lon: 0.01 };
+assert.equal(nearestFacility(origin, [{ lat: 0, lon: 1 }, close]).facility, close);
+assert.equal(nearestFacility(origin, []), null);
+console.log('Geographic calculation tests passed.');
